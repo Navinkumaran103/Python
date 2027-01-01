@@ -1,0 +1,257 @@
+1. What is a list?
+A list stores multiple values inside a single variable.
+
+Imagine monitoring five servers. Instead of creating five separate variables, you can store their names in one list.
+servers = ["web01", "web02", "db01", "app01", "app02"]
+
+print(servers)
+
+
+Output:
+['web01', 'web02', 'db01', 'app01', 'app02']
+
+
+A list:
+- Uses square brackets [].
+- Can store multiple values.
+- Maintains insertion order.
+- Allows duplicate values.
+- Can be modified after creation (mutable).
+- Can contain different data types.
+Example:
+data = ["Python", 25, 85.5, True]
+
+
+2. Accessing list elements — indexing
+Like strings, lists use zero-based indexing.
+servers = ["web01", "web02", "db01", "app01"]
+
+print(servers[0])   # web01
+print(servers[1])   # web02
+print(servers[-1])  # app01
+
+
+List indexing
+web01
+
+0
+
+
+web02
+
+1
+
+
+db01
+
+2
+
+
+app01
+
+3
+
+
+
+Indexes: 0, 1, 2, 3
+3. Modifying list elements
+Unlike strings, lists are mutable.
+servers = ["web01", "web02", "db01"]
+
+servers[1] = "web03"
+
+print(servers)
+
+
+Output:
+['web01', 'web03', 'db01']
+
+
+You changed an existing element without creating a new list.
+4. Adding elements
+Three important methods:
+
+append() — adds an element at the end.
+servers = ["web01", "web02"]
+servers.append("db01")
+
+print(servers)
+
+
+insert() — adds an element at a specific position.
+servers.insert(1, "app01")
+
+
+extend() — adds multiple elements from another collection.
+servers.extend(["db02", "db03"])
+
+
+Remember:
+Method	What it does
+append()	Adds one element at the end
+insert()	Adds one element at a specified index
+extend()	Adds multiple elements
+5. Removing elements
+servers = ["web01", "web02", "db01", "app01"]
+
+servers.remove("web02")  # Removes by value
+servers.pop()            # Removes last element
+servers.pop(0)           # Removes element at index 0
+del servers[0]           # Deletes element at index 0
+
+
+Important distinction:
+- remove() removes by value.
+- pop() removes by index and returns the removed element.
+- del deletes an element or even the entire list.
+6. Useful list functions and methods
+servers = ["web01", "web02", "db01", "web01"]
+
+print(len(servers))       # Number of elements
+print(servers.count("web01"))  # Occurrences
+print(servers.index("db01"))   # Position
+
+
+Other useful operations:
+numbers = [50, 20, 80, 10, 40]
+
+numbers.sort()
+print(numbers)  # [10, 20, 40, 50, 80]
+
+numbers.reverse()
+print(numbers)  # [80, 50, 40, 20, 10]
+
+
+sort() changes the original list.
+
+sorted() returns a new sorted list without changing the original.
+7. Looping through lists
+This is where lists become especially useful.
+servers = ["web01", "web02", "db01", "app01"]
+
+for server in servers:
+    print(server)
+
+
+Output:
+web01
+web02
+db01
+app01
+
+
+You can also combine lists with conditions:
+servers = ["web01", "db01", "web02", "db02"]
+
+for server in servers:
+    if server.startswith("web"):
+        print(server)
+
+
+Output:
+web01
+web02
+-------------------------------------------------------------------------------------
+Exercises
+Problem 1 — Create and access a list
+
+Create a list containing five server names.
+
+Print:
+- The complete list.
+- The first server.
+- The last server.
+- Total number of servers.
+
+servers=["web1", "web2", "web3", "web4", "web5"]
+print(servers)
+print(servers[0])
+print(servers[-1])
+print(len(servers))
+
+Problem 2 — Add servers
+
+Start with:
+servers = ["web01", "web02", "db01"]
+
+
+Perform these operations:
+- Add "app01" using append().
+- Add "monitor01" at index 1 using insert().
+- Add "backup01" and "backup02" using extend().
+Print the final list.
+
+servers = ["web01", "web02", "db01"]
+servers.append("app01")
+#print(servers)      
+servers.insert(1,"monitor01")
+#print(servers)
+backup=["backup01","backup02"]   
+servers.extend(backup)
+print(servers)   
+
+Problem 3 — Remove servers
+
+Given:
+servers = ["web01", "web02", "db01", "app01", "db02"]
+
+
+Perform:
+- Remove "web02" using remove().
+- Remove the last element using pop().
+- Print the remaining list.
+
+servers = ["web01", "web02", "db01", "app01", "db02"]
+servers.remove("web02")
+servers.pop()
+print(servers)
+
+Problem 4 — Server inventory report
+
+Given:
+servers = ["web01", "db01", "web02", "db02", "web03"]
+
+
+Use a for loop to:
+- Print every server.
+- Print only servers starting with "web".
+- Count how many servers start with "db".
+
+servers = ["web01", "db01", "web02", "db02", "web03"]
+for server in servers:
+    print(server)
+print("************")    
+for server in servers:    
+    if server.startswith("web"):
+        print(server)
+print("************")   
+c=[]      
+for server in servers:        
+    if server.startswith("db"):
+        c.append(server)
+print(len(c))  
+
+Problem 5 — CPU usage analyzer
+
+Given:
+cpu_usage = [45, 80, 92, 67, 95, 30, 75]
+
+
+Write a program to:
+- Print the highest CPU usage.
+- Print the lowest CPU usage.
+- Calculate the average CPU usage.
+- Count how many servers have CPU usage above 80%.
+
+cpu_usage = [45, 80, 92, 67, 95, 30, 75]
+cpu_usage.sort()
+print(cpu_usage[-1])
+print(cpu_usage[0])
+print(sum(cpu_usage)/len(cpu_usage))
+c=[]
+for i in cpu_usage:
+    if i>80:
+        c.append(i)
+print(len(c))
+
+This is a simple example of filtering server names
