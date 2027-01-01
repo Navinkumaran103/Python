@@ -1,0 +1,353 @@
+
+## **Part 1 — Tuples**
+
+### **1. What is a tuple?**
+
+A tuple stores multiple values, just like a list, but **you cannot modify its elements after creation**.
+
+```python
+servers = ("web01", "web02", "db01")
+
+print(servers)
+print(type(servers))
+```
+
+Output:
+
+```plaintext
+('web01', 'web02', 'db01')
+<class 'tuple'>
+```
+
+A tuple:
+
+- Uses parentheses `()`.
+- Maintains insertion order.
+- Allows duplicate values.
+- Supports indexing and slicing.
+- Is immutable.
+
+### **2. Tuple vs List**
+
+| Feature             | List    | Tuple   |
+| ------------------- | ------- | ------- |
+| Syntax              | `[]`    | `()`    |
+| Ordered             | Yes     | Yes     |
+| Duplicates          | Allowed | Allowed |
+| Mutable             | Yes     | No      |
+| Add/remove elements | Yes     | No      |
+| Indexing            | Yes     | Yes     |
+
+**When would you use a tuple?**
+
+Imagine storing fixed server configuration details that shouldn't be accidentally changed:
+
+```python
+server_config = ("web01", "192.168.1.10", 8080)
+
+print(server_config[0])
+print(server_config[1])
+print(server_config[2])
+```
+
+### **3. Tuple indexing and slicing**
+
+Same principle as lists:
+
+```python
+environments = ("DEV", "QA", "UAT", "PROD")
+
+print(environments[0])    # DEV
+print(environments[-1])   # PROD
+print(environments[1:3])  # ('QA', 'UAT')
+```
+
+### **4. Tuple immutability**
+
+This works:
+
+```python
+servers = ("web01", "web02", "db01")
+print(servers[0])
+```
+
+But this produces an error:
+
+```python
+servers[0] = "web03"
+```
+
+Because tuples cannot be modified after creation.
+
+If you need to change the data, you can convert the tuple into a list:
+
+```python
+servers = ("web01", "web02", "db01")
+
+server_list = list(servers)
+server_list[0] = "web03"
+
+servers = tuple(server_list)
+
+print(servers)
+```
+
+### **5. Tuple unpacking**
+
+This is a useful Python feature.
+
+Instead of accessing each element individually, you can assign tuple values directly to variables.
+
+```python
+server = ("web01", "192.168.1.10", 8080)
+
+name, ip, port = server
+
+print(name)
+print(ip)
+print(port)
+```
+
+Output:
+
+```plaintext
+web01
+192.168.1.10
+8080
+```
+
+The number of variables must normally match the number of tuple elements.
+
+## **Part 2 — Sets**
+
+### **6. What is a set?**
+
+A set stores unique elements. It automatically removes duplicates.
+
+```python
+servers = {"web01", "web02", "web01", "db01"}
+
+print(servers)
+```
+
+Output (order may vary):
+
+```plaintext
+{'web01', 'web02', 'db01'}
+```
+
+Notice that `web01` appears only once.
+
+A set:
+
+- Uses curly brackets `{}`.
+- Does not maintain a guaranteed positional order.
+- Does not allow duplicate elements.
+- Is mutable.
+- Does not support indexing.
+
+### **7. Adding elements**
+
+```python
+servers = {"web01", "web02"}
+
+servers.add("db01")
+
+print(servers)
+```
+
+To add multiple elements:
+
+```python
+servers.update(["app01", "app02"])
+
+print(servers)
+```
+
+### **8. Removing elements**
+
+```python
+servers = {"web01", "web02", "db01"}
+
+servers.remove("web01")
+servers.discard("db01")
+
+print(servers)
+```
+
+Important difference:
+
+| Method      | Behaviour                                           |
+| ----------- | --------------------------------------------------- |
+| `remove()`  | Raises an error if the element doesn't exist        |
+| `discard()` | Doesn't raise an error if the element doesn't exist |
+| `pop()`     | Removes and returns an arbitrary element            |
+
+### **9. Set operations**
+
+This is one of the most useful features of sets.
+
+Imagine two deployment environments.
+
+```python
+dev_servers = {"web01", "web02", "db01"}
+prod_servers = {"web02", "db01", "app01"}
+```
+
+**Union — Combine both sets**
+
+```python
+print(dev_servers.union(prod_servers))
+```
+
+Result:
+
+```plaintext
+{'web01', 'web02', 'db01', 'app01'}
+```
+
+**Intersection — Find common elements**
+
+```python
+print(dev_servers.intersection(prod_servers))
+```
+
+Result:
+
+```plaintext
+{'web02', 'db01'}
+```
+
+**Difference — Find elements present in one set but not the other**
+
+```python
+print(dev_servers.difference(prod_servers))
+```
+
+Result:
+
+```plaintext
+{'web01'}
+```
+
+Visual understanding:
+
+**Set operations**
+
+Union
+
+All unique elements from both sets.
+
+web01, web02, db01, app01
+
+Intersection
+
+Elements found in both sets.
+
+web02, db01
+
+Difference
+
+Elements in DEV but not PROD.
+
+web01
+
+## **Part 3 — Practical comparison**
+
+| Requirement                              | Best choice |
+| ---------------------------------------- | ----------- |
+| Maintain a server inventory that changes | List        |
+| Store fixed server configuration         | Tuple       |
+| Remove duplicate IP addresses            | Set         |
+| Find common servers between environments | Set         |
+| Maintain an ordered deployment sequence  | List        |
+--------------------------------------------------------------------------------------------------------
+Practical exercises
+Problem 1 — Tuple basics
+Create a tuple containing:
+server = ("web01", "192.168.1.10", 8080, "Production")
+
+
+Print:
+- Server name.
+- IP address.
+- Port.
+- Environment.
+
+server = ("web01", "192.168.1.10", 8080, "Production")
+servername, IPaddress, port, environment=server
+print(servername, IPaddress, port, environment, sep="\n")
+
+Problem 2 — Tuple unpacking
+Given:
+server = ("db01", "192.168.1.20", 3306)
+
+
+Unpack the tuple into three variables and print each variable.
+
+server = ("db01", "192.168.1.20", 3306)
+servername, IPaddress, port=server
+print(servername, IPaddress, port, sep="\n")
+
+Problem 3 — Remove duplicate IP addresses
+Given:
+ip_addresses = [
+    "192.168.1.10",
+    "192.168.1.20",
+    "192.168.1.10",
+    "192.168.1.30",
+    "192.168.1.20"
+]
+
+
+Convert the list into a set and print the unique IP addresses.
+
+ip_addresses = [
+    "192.168.1.10",
+    "192.168.1.20",
+    "192.168.1.10",
+    "192.168.1.30",
+    "192.168.1.20"
+]
+#ip_addresses.sort()
+#print(ip_addresses)
+thisset=set(ip_addresses)
+print(thisset)
+
+Problem 4 — Set operations
+Given:
+dev_servers = {"web01", "web02", "db01", "app01"}
+prod_servers = {"web02", "db01", "app02", "web03"}
+
+
+Find:
+1. All unique servers from both environments.
+2. Servers common to both environments.
+3. Servers present in DEV but not PROD.
+4. Servers present in PROD but not DEV.
+
+dev_servers = {"web01", "web02", "db01", "app01"}
+prod_servers = {"web02", "db01", "app02", "web03"}
+print(dev_servers.union(prod_servers))
+print(dev_servers.intersection(prod_servers))
+print(dev_servers.difference(prod_servers))
+print(prod_servers.difference(dev_servers))
+
+Problem 5 — Server inventory comparison
+Given:
+old_inventory = {"web01", "web02", "db01", "app01"}
+new_inventory = {"web01", "web03", "db01", "app02"}
+
+
+Identify:
+- Servers that remain in the inventory.
+- Servers removed from the inventory.
+- Newly added servers.
+
+
+old_inventory = {"web01", "web02", "db01", "app01"}
+new_inventory = {"web01", "web03", "db01", "app02"}
+
+print(old_inventory.intersection(new_inventory))
+print(old_inventory.difference(new_inventory))
+print(new_inventory.difference(old_inventory))
