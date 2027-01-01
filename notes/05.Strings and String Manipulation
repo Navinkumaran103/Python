@@ -1,0 +1,217 @@
+1. Creating strings
+A string is a sequence of characters.
+name = "Python"
+message = 'Deployment successful'
+
+print(name)
+print(message)
+
+
+Both single and double quotes work.
+2. Accessing individual characters — indexing
+Each character has an index starting from zero.
+word = "PYTHON"
+
+print(word[0])  # P
+print(word[1])  # Y
+print(word[5])  # N
+
+
+Negative indexing starts from the end:
+print(word[-1])  # N
+print(word[-2])  # O
+
+
+String indexing
+P
+
+0
+
+-6
+
+
+Y
+
+1
+
+-5
+
+
+T
+
+2
+
+-4
+
+
+H
+
+3
+
+-3
+
+
+O
+
+4
+
+-2
+
+
+N
+
+5
+
+-1
+
+
+
+Top number = positive index; bottom number = negative index.
+3. String slicing
+Slicing extracts part of a string.
+
+Syntax:
+string[start:end]
+
+
+The start index is included, but the end index is excluded.
+word = "PYTHON"
+
+print(word[0:3])  # PYT
+print(word[2:5])  # THO
+print(word[:3])   # PYT
+print(word[3:])   # HON
+print(word[::-1]) # NOHTYP
+
+
+4. Useful string methods
+message = "  Deployment Failed  "
+
+print(message.upper())       # DEPLOYMENT FAILED
+print(message.lower())       # deployment failed
+print(message.strip())       # Removes surrounding spaces
+print(message.replace("Failed", "Success"))
+print(message.startswith("  Deploy"))
+print(message.endswith("  "))
+
+
+Other useful methods:
+Method	Purpose
+find()	Finds the position of text
+count()	Counts occurrences
+split()	Splits a string into a list
+join()	Joins strings together
+capitalize()	Capitalizes the first character
+Example:
+log = "ERROR: Server connection failed"
+
+print(log.find("Server")) 
+print(log.count("r"))
+print(log.split())
+
+
+5. String formatting — f-strings
+You've already used f-strings. Let's reinforce them.
+server = "WebServer01"
+cpu = 85
+
+print(f"Server {server} CPU usage is {cpu}%")
+
+
+This is especially useful when generating monitoring reports.
+6. Important concept — strings are immutable
+You cannot change an individual character directly.
+word = "PYTHON"
+
+# This will cause an error:
+word[0] = "J"
+
+
+Instead, create a new string:
+word = "J" + word[1:]
+print(word)  # JYTHON
+-------------------------------------------------------------------------------
+
+Exercises
+Problem 1 — Basic string operations
+
+Ask the user to enter a sentence. Print:
+- The sentence in uppercase.
+- The sentence in lowercase.
+- The total number of characters using len().
+
+message =input("Enter a sentence:")
+print(message.upper())       
+print(message.lower())       
+print(len(message))      
+
+Problem 2 — Extract information
+
+Given:
+server = "PROD-WEB-SERVER-01"
+
+
+Print:
+- PROD
+- WEB
+- SERVER
+- 01
+Use slicing. Don't use split() for this exercise.
+
+server = "PROD-WEB-SERVER-01"
+print(server[0:4])
+print(server[5:8])
+print(server[9:15])
+print(server[16:])
+#print(server.split("-"))
+
+Problem 3 — Log analyzer
+
+Given:
+log = "ERROR: Production deployment failed due to server timeout"
+
+
+Print:
+- Whether the log contains "ERROR".
+- The position of "failed".
+- The number of occurrences of "e".
+- The log after replacing "ERROR" with "WARNING".
+
+log = "ERROR: Production deployment failed due to server timeout"
+
+print("ERROR" in log)
+print(log.find("failed"))
+print(log.count("e"))
+print(log.replace("ERROR", "WARNING"))
+
+Problem 4 — Clean user input
+
+Ask the user to enter an environment name. The user might enter "  production  ".
+
+Clean the input and convert it to uppercase.
+
+Expected output:
+Environment: PRODUCTION
+
+message = input("Enter environment: ")
+print(f"Environment: {message.strip().upper()}")
+
+Problem 5 — Deployment status formatter
+
+Given:
+application = "PaymentService"
+environment = "Production"
+status = "Successful"
+
+
+Produce:
+Application PaymentService was deployed successfully in Production environment.
+
+
+Use an f-string.
+
+application = "PaymentService"
+environment = "Production"
+status = "Successful"
+print(f"Application {application} was deployed {status}ly in {environment} environmnet.")
+
