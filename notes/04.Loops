@@ -1,0 +1,274 @@
+1. Why do we need loops?
+Imagine you want to print "Hello" five times.
+
+Without a loop:
+print("Hello")
+print("Hello")
+print("Hello")
+print("Hello")
+print("Hello")
+
+
+With a loop:
+for i in range(5):
+    print("Hello")
+
+
+Output is the same, but the second approach is cleaner and scalable.
+
+A loop repeats a block of code until its iteration ends or a stopping condition is reached.
+2. The for loop
+A for loop is used when you want to iterate over a sequence or repeat something a known number of times.
+
+Basic syntax:
+for variable in sequence:
+    # Code to execute
+
+
+Example:
+for i in range(5):
+    print(i)
+
+
+Output:
+0
+1
+2
+3
+4
+
+
+Let's understand what happened:
+- range(5) generates numbers from 0 to 4.
+- i takes each number one by one.
+- print(i) executes for every number.
+Important: range(5) does not include 5.
+3. Understanding range()
+There are three common ways to use range().
+Syntax	Generated numbers
+range(5)	0, 1, 2, 3, 4
+range(2, 6)	2, 3, 4, 5
+range(2, 11, 2)	2, 4, 6, 8, 10
+The syntax is:
+range(start, stop, step)
+
+
+- start: Starting number.
+- stop: Ending boundary (excluded).
+- step: How much to increment each time.
+Example:
+for i in range(1, 11, 2):
+    print(i)
+
+
+Output:
+1
+3
+5
+7
+9
+
+
+You can also count backwards:
+for i in range(5, 0, -1):
+    print(i)
+
+
+Output:
+5
+4
+3
+2
+1
+
+
+4. The while loop
+A while loop repeats as long as its condition remains True.
+
+Syntax:
+while condition:
+    # Code to execute
+
+
+Example:
+count = 1
+
+while count <= 5:
+    print(count)
+    count += 1
+
+
+Output:
+1
+2
+3
+4
+5
+
+
+Let's understand the execution:
+1. count = 1
+2. Python checks whether count <= 5.
+3. If true, it prints the value.
+4. count += 1 increases the value.
+5. Python checks the condition again.
+6. Once count reaches 6, the condition becomes false and the loop stops.
+Visual execution of the while loop
+1. Count = 1 → True → Print 1
+2. Count = 2 → True → Print 2
+3. Count = 3 → True → Print 3
+4. Count = 4 → True → Print 4
+5. Count = 5 → True → Print 5
+6. Count = 6 → False → Stop
+
+Important: Always make sure your while loop has a way to stop. Otherwise, you may accidentally create an infinite loop.
+5. Difference between for and while
+for loop	while loop
+Often used when iterations are known	Often used when stopping depends on a condition
+Iterates over sequences	Repeats while a condition is true
+Commonly used with range()	Requires a condition
+Examples:
+
+For loop:
+for server in range(1, 6):
+    print(f"Checking server {server}")
+
+
+While loop:
+attempts = 1
+
+while attempts <= 3:
+    print(f"Checking server, attempt {attempts}")
+    attempts += 1
+
+
+Both can repeat work, but the best choice depends on the problem.
+6. break and continue
+These are loop-control statements.
+break — Stop the loop
+for i in range(1, 10):
+    if i == 5:
+        break
+
+    print(i)
+
+
+Output:
+1
+2
+3
+4
+
+
+When i becomes 5, Python exits the loop completely.
+continue — Skip the current iteration
+for i in range(1, 6):
+    if i == 3:
+        continue
+
+    print(i)
+
+
+Output:
+1
+2
+4
+5
+
+
+When i becomes 3, Python skips the print statement for that iteration and continues with 4.
+
+Remember:
+- break = Exit the loop.
+- continue = Skip this iteration.
+7. Practical lab — Server monitoring simulation
+Imagine you have five servers and want to check each server.
+for server in range(1, 6):
+    print(f"Checking Server {server}")
+    print("Server status: Healthy")
+
+
+Output:
+Checking Server 1
+Server status: Healthy
+
+Checking Server 2
+Server status: Healthy
+
+Checking Server 3
+Server status: Healthy
+
+Checking Server 4
+Server status: Healthy
+
+Checking Server 5
+Server status: Healthy
+
+
+Now let's introduce a condition:
+for server in range(1, 6):
+    if server == 3:
+        print(f"Server {server}: Critical")
+    else:
+        print(f"Server {server}: Healthy")
+
+
+This simulates checking multiple servers and identifying one that needs attention.
+--------------------------------------------------------------------------------------------------
+
+Problem 1 — Number printer
+
+Ask the user for a number N. Print all numbers from 1 to N using a for loop.
+
+N=int(input("Enter the num: "))
+
+for i in range(1, N+1):
+    print(i)
+
+Problem 2 — Multiplication table
+
+Ask the user for a number. Print its multiplication table from 1 to 10.
+
+N=int(input("Enter the num: "))
+
+for i in range(1, 11):
+    print(f"{i} x {N} = ",i*N)
+
+Problem 3 — Sum of numbers
+
+Ask the user for N. Calculate the sum of all numbers from 1 to N using a loop.
+
+N=int(input("Enter the num: "))
+sum=0
+for i in range(1, N+1):
+    sum+=i
+print(sum)
+
+Problem 4 — Password attempts
+
+Set a predefined password. Give the user a maximum of 3 attempts using a while loop. Print Login successful if correct, otherwise Account locked after 3 failed attempts.
+
+attempt=3
+while(attempt>0):
+    password=input("Enter the password: ")
+    if(password == "xxx"):
+        print("Login successful")
+        break;
+    else:
+        attempt-=1
+        if attempt > 0:
+            print(f"Wrong password. {attempt} attempt(s) left.")
+        else:
+            print("Account locked. Too many failed attempts.")
+
+Problem 5 — Server health simulation
+
+Simulate checking 5 servers using a for loop. Ask for CPU usage for each server. Print Healthy if CPU is at most 75, Warning if above 75 and at most 90, and Critical if above 90.
+
+N=int(input("Enter the num of servers: "))
+
+for i in range(1, N+1):
+    cpuusage=int(input(f"Enter cpu usgae of server {i}: "))
+    if cpuusage <=75: print("HEALTHY")
+    elif cpuusage >75 and cpuusage <=90:print("WARNING")
+    elif cpuusage >90: print("CRITICAL")
