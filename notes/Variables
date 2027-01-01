@@ -1,0 +1,131 @@
+Lesson 1: 
+1. What is Python?
+Python is a programming language. We write instructions in Python, and the Python interpreter executes those instructions.
+
+For example:
+print("Hello, World!")
+Output:
+Hello, World!
+print() is a built-in Python function that displays information on the screen.
+
+2. Variables
+A variable is a name used to store a value.
+name = "Kumaran"
+age = 25
+experience = 1.5
+
+print(name)
+print(age)
+print(experience)
+
+
+Here:
+- name stores text.
+- age stores an integer.
+- experience stores a decimal number.
+Python automatically determines the data type.
+3. Basic data types
+Data type	Meaning	Example
+str	Text	"""Python"""
+int	Whole number	25
+float	Decimal	3.14
+bool	True or False	True
+You can check the type using type():
+name = "Python"
+age = 25
+salary = 45000.50
+is_learning = True
+
+print(type(name))
+print(type(age))
+print(type(salary))
+print(type(is_learning))
+
+
+4. Getting user input
+Programs become more useful when they accept input.
+name = input("Enter your name: ")
+
+print("Welcome", name)
+
+
+One important detail: input() returns a string, even when the user enters a number.
+age = input("Enter your age: ")
+print(type(age))
+
+
+To convert it into an integer:
+age = int(input("Enter your age: "))
+
+
+5. Your first hands-on exercise
+Create a Python program that:
+1. Asks for your name.
+2. Asks for your age.
+3. Asks how many years of IT experience you have.
+4. Displays all three details.
+5. Displays the data type of each variable.
+Example output:
+Enter your name: Kumaran
+Enter your age: 25
+Enter your experience: 1.5
+
+----- PROFILE -----
+Name: Kumaran
+Age: 25
+Experience: 1.5 years
+
+Data types:
+Name: <class 'str'>
+Age: <class 'int'>
+Experience: <class 'float'>
+
+------------------------------------
+
+Create a Python program that:
+1. Asks for your name.
+2. Asks for your age.
+3. Asks how many years of IT experience you have.
+4. Displays all three details.
+5. Displays the data type of each variable.
+
+name=input("Enter your name: ")
+age=int(input("Enter your age: "))
+exp=float(input("Enter your IT experience: "))
+print("Name:", name)
+print("Age:", age)
+print("Experience:", exp ,"years")
+print(type( name))
+print(type( age))
+print(type( exp))
+===========================================================
+
+Problem 1
+Create three variables: city, country, and language. Print them in one sentence.
+
+city=input("Enter the city: ")
+country=input("Enter the country: ")
+language=input("Enter the language: ")
+print("city:", city ,"country:", country,"language:", language)
+
+Problem 2
+Ask the user for two numbers and display their sum.
+
+num1=int(input("Enter the num1: "))
+num2=int(input("Enter the num2: "))
+print("sum:", num1 + num2)
+
+Problem 3
+Ask for a product name, quantity, and price. Display the total cost.
+
+prod=input("Enter the prod: ")
+qty=int(input("Enter the qty: "))
+price=int(input("Enter the price: "))
+print("cost:", qty * price)
+
+Problem 4
+Ask for a number of days and convert it into hours and minutes.
+
+days=int(input("Enter the no. of days: "))
+print("Hours:", days * 24)
+print("Minutes:", days *24 * 60)
