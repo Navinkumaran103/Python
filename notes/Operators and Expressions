@@ -1,0 +1,220 @@
+1. Arithmetic operators
+Arithmetic operators perform mathematical calculations.
+Operator	Meaning	Example	Result
++	Addition	10 + 5	15
+-	Subtraction	10 - 5	5
+*	Multiplication	10 * 5	50
+/	Division	10 / 5	2.0
+//	Floor division	11 // 5	2
+%	Modulus (remainder)	11 % 5	1
+**	Exponent	2 ** 3	8
+Understand the difference between /, //, and %
+a = 11
+b = 5
+
+print(a / b)
+print(a // b)
+print(a % b)
+
+
+Output:
+2.2
+2
+1
+
+
+- / gives the division result.
+- // gives the floor of the division result.
+- % gives the remainder.
+Real-world example: Suppose you have 11 servers and want to distribute them into groups of 5.
+- Complete groups: 11 // 5 = 2
+- Remaining servers: 11 % 5 = 1
+2. Comparison operators
+Comparison operators compare two values and return either True or False.
+Operator	Meaning	Example	Result
+==	Equal to	10 == 10	True
+!=	Not equal to	10 != 5	True
+>	Greater than	10 > 5	True
+<	Less than	10 < 5	False
+>=	Greater than or equal	10 >= 10	True
+<=	Less than or equal	5 <= 10	True
+Example:
+cpu_usage = 85
+
+print(cpu_usage > 80)
+print(cpu_usage == 85)
+print(cpu_usage < 50)
+
+
+Output:
+True
+True
+False
+
+
+Notice that == checks equality, whereas = assigns a value.
+3. Logical operators
+Logical operators combine multiple conditions.
+Operator	Meaning
+and	Both conditions must be True
+or	At least one condition must be True
+not	Reverses the result
+Example:
+cpu_usage = 85
+memory_usage = 70
+
+print(cpu_usage > 80 and memory_usage > 80)
+print(cpu_usage > 80 or memory_usage > 80)
+print(not cpu_usage > 80)
+
+
+Output:
+False
+True
+False
+
+
+Why?
+- First: CPU is above 80, but memory isn't. Both aren't true.
+- Second: CPU is above 80, so at least one condition is true.
+- Third: CPU is above 80, so not reverses True to False.
+Real-world example: A server monitoring script might alert when CPU OR memory usage crosses a threshold.
+4. Assignment operators
+Assignment operators update the value stored in a variable.
+Operator	Equivalent expression
+x += 5	x = x + 5
+x -= 5	x = x - 5
+x *= 5	x = x * 5
+x /= 5	x = x / 5
+x //= 5	x = x // 5
+x %= 5	x = x % 5
+Example:
+count = 10
+
+count += 5
+print(count)
+
+count -= 3
+print(count)
+
+count *= 2
+print(count)
+
+
+Output:
+15
+12
+24
+
+
+5. Operator precedence
+Python follows a specific order when multiple operators appear in an expression.
+
+For example:
+result = 10 + 5 * 2
+print(result)
+
+
+Output:
+20
+
+
+Multiplication happens before addition.
+
+Using parentheses:
+result = (10 + 5) * 2
+print(result)
+
+
+Output:
+30
+
+
+Remember: parentheses can make calculations clearer and control the order of operations.
+6. Hands-on lab — Server resource monitor
+Let's combine the concepts you've learned.
+
+Imagine you are writing a simple monitoring script that receives CPU and memory utilization and determines whether a server needs attention.
+cpu = float(input("Enter CPU usage (%): "))
+memory = float(input("Enter memory usage (%): "))
+
+print("\n--- SERVER STATUS ---")
+
+print("CPU:", cpu, "%")
+print("Memory:", memory, "%")
+
+print("CPU Alert:", cpu > 80)
+print("Memory Alert:", memory > 80)
+
+print("Overall Alert:", cpu > 80 or memory > 80)
+
+
+Example:
+Enter CPU usage (%): 85
+Enter memory usage (%): 65
+
+--- SERVER STATUS ---
+CPU: 85.0 %
+Memory: 65.0 %
+CPU Alert: True
+Memory Alert: False
+Overall Alert: True
+--------------------------------------
+
+Problem 1 — Basic calculator
+
+Ask the user for two numbers. Display their addition, subtraction, multiplication, division, floor division, and remainder.
+
+num1=int(input("Enter the num1: "))
+num2=int(input("Enter the num2: "))
+print("Add:", num1 + num2)
+print("Sub:", num1 - num2) 
+print("Mul:", num1 * num2)
+print("Div:", num1 / num2)
+print("Floor Div:", num1 // num2)
+print("Rem:", num1 % num2)
+
+
+Problem 2 — Even or odd
+
+Ask the user for an integer. Use the modulus operator to determine whether it is even or odd. Display the result as True or False.
+
+num1=int(input("Enter the num1: "))
+
+if num1%2==0:
+    print(True)
+else:print(False)
+
+
+Problem 3 — Eligibility checker
+
+Ask for a person's age and whether they have an ID (True/False). Check whether they are at least 18 AND have an ID.
+
+Age=int(input("Enter the age: "))
+Idcard= input("Do you have ID card YES or NO:")
+if Age>18 and Idcard == "YES":
+    print("Yes person is above 18 and have ID")
+else:print("They don't meet the condition")
+
+
+Problem 4 — Server alert
+
+Ask for CPU and memory usage. Display True if CPU is above 80 OR memory is above 80. Otherwise display False.
+
+CPUusage=int(input("Enter the cpu: "))
+MEMuage= int(input("Enter the Mem:"))
+if CPUusage>80 or MEMuage>80:
+    print(True)
+else:print(False)
+
+
+Problem 5 — Storage calculation
+
+Ask for total disk capacity and used storage. Calculate free storage and percentage used.
+
+diskcap=int(input("Enter the disk cap: "))
+usedstorage= int(input("Enter the used storage:"))
+
+print(f"free storage {diskcap-usedstorage} and percentage used {(usedstorage/diskcap)*100}%")
+
+
