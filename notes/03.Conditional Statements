@@ -1,0 +1,198 @@
+1. The if statement
+An if statement executes code only when its condition is True.
+age = 25
+
+if age >= 18:
+    print("You are eligible")
+
+
+Output:
+You are eligible
+
+
+How Python executes this:
+1. Reads age >= 18.
+2. Evaluates the condition.
+3. Since it is True, executes the indented statement.
+If the condition is false, Python skips the indented block.
+
+Important: Indentation matters in Python. The statements belonging to an if block must be indented.
+2. The else statement
+else executes when the if condition is false.
+age = int(input("Enter your age: "))
+
+if age >= 18:
+    print("Eligible")
+else:
+    print("Not eligible")
+
+
+There are now two possible paths.
+Is age >= 18?
+
+True
+Print Eligible
+
+False
+Print Not eligible
+
+
+
+3. The elif statement
+What if you have more than two possible outcomes?
+
+That's where elif comes in. It means "else if".
+
+Example: Grade calculator.
+marks = int(input("Enter your marks: "))
+
+if marks >= 90:
+    print("Grade A")
+elif marks >= 75:
+    print("Grade B")
+elif marks >= 50:
+    print("Grade C")
+else:
+    print("Fail")
+
+
+Marks	Output
+95	Grade A
+80	Grade B
+60	Grade C
+35	Fail
+How does Python execute this?
+
+Python checks conditions from top to bottom. As soon as one condition is true, it executes that block and skips the remaining conditions.
+
+This is why the order of conditions matters.
+4. Multiple conditions using and and or
+You already learned logical operators in Lesson 2. Now let's combine them with conditions.
+
+Example: Server health.
+cpu = 65
+memory = 70
+
+if cpu < 80 and memory < 80:
+    print("Server Healthy")
+else:
+    print("Server needs attention")
+
+
+Both CPU and memory must be below 80 for the server to be considered healthy.
+
+Another example:
+cpu = 95
+memory = 60
+
+if cpu > 90 or memory > 90:
+    print("Critical Alert")
+else:
+    print("No Critical Alert")
+
+
+Either condition being true triggers the alert.
+5. Nested if statements
+A nested if means an if statement inside another if statement.
+
+Example: Deployment permission.
+environment = input("Enter environment: ")
+approval = input("Has deployment been approved? YES/NO: ")
+
+if environment == "PRODUCTION":
+    if approval == "YES":
+        print("Deployment allowed")
+    else:
+        print("Approval required")
+else:
+    print("Non-production deployment")
+
+
+Here, Python checks approval only if the environment is production.
+
+This kind of logic is useful in CI/CD workflows.
+6. Hands-on lab — Server health checker
+Now let's build something practical.
+
+Requirements:
+- Ask the user for CPU usage.
+- Ask the user for memory usage.
+- If either resource is above 90%, display CRITICAL.
+- Otherwise, if either resource is above 75%, display WARNING.
+- Otherwise, display HEALTHY.
+
+cpu = float(input("Enter CPU usage: "))
+memory = float(input("Enter memory usage: "))
+
+if cpu > 90 or memory > 90:
+    print("CRITICAL")
+elif cpu > 75 or memory > 75:
+    print("WARNING")
+else:
+    print("HEALTHY")
+------------------------------------------------
+Lesson 3 tracker
+
+Problem 1 — Positive, negative or zero
+
+Ask the user for a number. Display whether it is positive, negative, or zero.
+
+num=int(input("Enter the num: "))
+if(num>0):print("positive")
+elif(num<0):print("Negative")
+else:print("zero")
+ 
+
+Problem 2 — Largest of two numbers
+
+Ask for two numbers and display which is larger. If both are equal, display Equal.
+
+num1=int(input("Enter the num1: "))
+num2=int(input("Enter the num2: "))
+if(num1>num2):print(f"{num1} is larger than {num2}")
+elif(num1<num2):print(f"{num2} is larger than {num1}")
+else:print("Both are equal")
+
+Problem 3 — Grade calculator
+
+Ask for marks. 90 or above = A, 75–89 = B, 50–74 = C, below 50 = Fail. Also reject marks outside 0–100.
+
+mark=int(input("Enter the marks: "))
+if(mark<0 or mark>100):
+    print("reject")
+elif(mark>=90):
+    print("A")
+elif(mark>=75 and mark<=89):
+    print("B")
+elif(mark>=50 and mark<=74):
+    print("C")
+elif(mark<50):
+    print("Fail")
+
+Problem 4 — Login checker
+
+Ask for a username and password. If both match your predefined values, display Login successful. Otherwise display Invalid credentials.
+
+username=input("Enter the username: ")
+passwrod=input("Enter the password: ")
+if(username == "Navin" and passwrod == "xxx"):
+    print("Login successful")
+else:
+    print("Invalid credentials")
+
+Problem 5 — Deployment approval
+
+Ask for the environment (DEV, QA, or PROD) and whether approval is available (YES/NO). DEV and QA can deploy without approval. PROD requires approval. Display whether deployment is allowed.
+
+env = input("Enter the environment: ").upper()
+approval = input("Enter approval status YES/NO: ").upper()
+
+if env == "DEV" or env == "QA":
+    print("Deploy")
+elif env == "PROD" and approval == "YES":
+    print("Deploy")
+elif env == "PROD" and approval == "NO":
+    print("No deploy")
+else:
+    print("Invalid environment")
+    
