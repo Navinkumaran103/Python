@@ -1,0 +1,300 @@
+Instead of writing the same logic multiple times, we can create functions.
+
+A function is a reusable block of code designed to perform a particular task.
+1. Creating a function
+We use the def keyword to define a function.
+def greet():
+    print("Welcome to Python")
+
+greet()
+
+
+Output:
+Welcome to Python
+
+
+Understand the execution:
+1. def greet(): defines the function.
+2. The indented line contains the function's instructions.
+3. greet() calls the function and executes those instructions.
+Important: Defining a function doesn't execute it. You must call it.
+2. Functions with parameters
+Parameters allow us to pass information into functions.
+def greet(name):
+    print(f"Welcome, {name}")
+
+greet("Kumaran")
+greet("Python")
+
+
+Output:
+Welcome, Kumaran
+Welcome, Python
+
+
+Here:
+- name is the parameter.
+- "Kumaran" and "Python" are arguments.
+Think of a parameter as an input variable for your function.
+3. Multiple parameters
+A function can accept multiple inputs.
+def server_info(name, ip, environment):
+    print(f"Server: {name}")
+    print(f"IP: {ip}")
+    print(f"Environment: {environment}")
+
+server_info("web01", "192.168.1.10", "Production")
+
+
+You can pass as many parameters as needed.
+4. Understanding return vs print
+This is one of the most important concepts in functions.
+
+Using print():
+def add(a, b):
+    print(a + b)
+
+result = add(10, 20)
+print(result)
+
+
+Output:
+30
+None
+
+
+Why None?
+
+Because the function displays the answer but doesn't return it. Python automatically returns None when no return statement is provided.
+
+Using return:
+def add(a, b):
+    return a + b
+
+result = add(10, 20)
+print(result)
+
+
+Output:
+30
+
+
+Difference:
+print()	return
+Displays output	Sends a value back
+Doesn't automatically provide a usable result	Result can be stored in a variable
+Mainly for displaying information	Useful for calculations and reusable logic
+For real-world programs, return is particularly important because you can use the result in other functions.
+5. Positional and keyword arguments
+Positional arguments
+
+Values are assigned according to their position.
+def server_info(name, cpu):
+    print(name, cpu)
+
+server_info("web01", 85)
+
+
+Keyword arguments
+
+You specify the parameter name.
+server_info(cpu=85, name="web01")
+
+
+Both produce the same result.
+
+Keyword arguments make function calls easier to understand, especially when there are many parameters.
+6. Default parameters
+You can provide a default value for a parameter.
+def deploy_app(environment="DEV"):
+    print(f"Deploying application to {environment}")
+
+deploy_app()
+deploy_app("PROD")
+
+
+Output:
+Deploying application to DEV
+Deploying application to PROD
+
+
+If no argument is passed, Python uses the default value.
+7. Combining functions with conditions
+Now let's make the function useful for DevOps.
+
+Imagine checking server CPU usage.
+def check_cpu(cpu):
+    if cpu > 90:
+        return "Critical"
+    elif cpu > 75:
+        return "Warning"
+    else:
+        return "Healthy"
+
+print(check_cpu(95))
+print(check_cpu(80))
+print(check_cpu(50))
+
+
+Output:
+Critical
+Warning
+Healthy
+
+
+Notice how the function evaluates the input and returns a result.
+
+You can reuse it for hundreds of servers.
+8. Functions with lists
+Let's check CPU usage for multiple servers.
+def check_servers(cpu_usage):
+
+    for cpu in cpu_usage:
+
+        if cpu > 90:
+            print(f"{cpu}% - Critical")
+
+        elif cpu > 75:
+            print(f"{cpu}% - Warning")
+
+        else:
+            print(f"{cpu}% - Healthy")
+
+
+usage = [45, 80, 92, 67, 95]
+
+check_servers(usage)
+
+
+Here, we combine:
+- Functions.
+- Parameters.
+- Lists.
+- Loops.
+- Conditional statements.
+This is the foundation of writing practical automation scripts.
+---------------------------------------------------------------------------------------------------------
+Problem 1 — Simple function
+Create a function called welcome() that prints:
+Welcome to Python Functions
+
+
+Call the function.
+
+def welcome():
+    print("Welcome to Python Functions")
+welcome()    
+
+Problem 2 — Addition function
+Create a function called add_numbers(a, b).
+- Accept two numbers.
+- Return their sum.
+- Store the returned value in a variable.
+- Print the result.
+
+def add_numbers(a,b):
+    return a+b
+total=add_numbers(5,6)
+print(total)    
+
+Problem 3 — Server information
+Create a function called server_info(name, ip, environment).
+
+Pass the following information:
+name = "web01"
+ip = "192.168.1.10"
+environment = "Production"
+
+
+Print all three details from inside the function.
+
+def server_info(name, ip, environment):
+    print(f"name:{name},IP{ip},Environment{environment}")
+server_info(name = "web01",ip = "192.168.1.10",environment = "Production")
+
+Problem 4 — CPU health checker
+Create a function called check_cpu(cpu).
+
+Use these conditions:
+CPU usage	Result
+Above 90	Critical
+Above 75	Warning
+75 or below	Healthy
+The function must return the status.
+
+Test it with:
+print(check_cpu(95))
+print(check_cpu(80))
+print(check_cpu(50))
+
+def check_cpu(cpu):
+    if cpu>90:
+        return "crtitcal"
+    elif cpu>75:
+        return "Warning"
+    elif cpu<=75:
+         return "Healthy"
+            
+print(check_cpu(95))
+print(check_cpu(80))
+print(check_cpu(50))
+
+Problem 5 — Server monitoring system
+Given:
+servers = {
+    "web01": 45,
+    "web02": 92,
+    "db01": 80,
+    "app01": 95,
+    "app02": 60
+}
+
+
+Create a function called monitor_servers(servers).
+
+Requirements:
+1. Accept the dictionary as a parameter.
+2. Loop through every server.
+3. Check its CPU usage.
+4. Print the server name, CPU usage, and health status.
+5. Count how many servers have Critical status.
+6. Return the critical server count.
+Expected output format:
+web01 - 45% - Healthy
+web02 - 92% - Critical
+db01 - 80% - Warning
+app01 - 95% - Critical
+app02 - 60% - Healthy
+
+Total critical servers: 2
+
+
+def check_cpu(cpu):
+    if cpu>90:
+        return "crtitcal"
+    elif cpu>75:
+        return "Warning"
+    elif cpu<=75:
+        return "Healthy"
+
+
+def monitor_servers(servers):
+    count=0
+    for key,value in servers.items():
+          status=check_cpu(value)
+          print(f"{key} - {value}% - {status}")
+          if value>90:
+                count+=1
+    
+    print(f"Total critical servers: {count}")  
+            
+servers = {
+    "web01": 45,
+    "web02": 92,
+    "db01": 80,
+    "app01": 95,
+    "app02": 60
+}
+monitor_servers(servers)
+
+
