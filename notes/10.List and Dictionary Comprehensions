@@ -1,0 +1,108 @@
+Why do we need comprehensions?
+
+Imagine you have a list of CPU values:
+cpu_usage = [45, 92, 80, 95, 60]
+
+
+You want a new list containing only CPU values above 75.
+
+The traditional approach:
+high_cpu = []
+
+for cpu in cpu_usage:
+    if cpu > 75:
+        high_cpu.append(cpu)
+
+print(high_cpu)
+
+
+Output:
+[92, 80, 95]
+
+
+Python provides a shorter way to achieve the same result.
+high_cpu = [cpu for cpu in cpu_usage if cpu > 75]
+
+
+This is called list comprehension.
+Understand the structure
+new_list = [expression for item in existing_list if condition]
+- List comprehension: [expression for item in iterable if condition]
+- Dictionary comprehension: {key: value for key, value in iterable if condition}
+
+Part	Meaning
+expression	What you want to store
+for item	Iterate through each item
+if condition	Optional filtering condition
+
+------------------------------------------------------------------------------
+Exercise 1
+Given:
+servers = ["web01", "db01", "web02", "app01", "web03"]
+Create a new list containing only server names that start with "web".
+Requirement: Use list comprehension, not a traditional for loop.
+
+servers = ["web01", "db01", "web02", "app01", "web03"]
+newserver=[server for server in servers if server.startswith("web")]
+print(newserver)
+
+
+Exercise 2 — Transform values
+Now let's make it slightly more interesting.
+Given:
+cpu_usage = [45, 92, 80, 95, 60]
+Task: Create a new list containing the CPU values converted into strings with a % symbol.
+Expected output:
+['45%', '92%', '80%', '95%', '60%']
+
+
+cpu_usage = [45, 92, 80, 95, 60]
+newcpu=[f"{cpu}%" for cpu in cpu_usage]
+print(newcpu)
+
+
+Exercise 3 — Dictionary comprehension
+Let's move to the second part of this lesson.
+Given:
+servers = {
+    "web01": 45,
+    "web02": 92,
+    "db01": 80,
+    "app01": 95,
+    "app02": 60
+}
+
+Task: Create a new dictionary containing only servers whose CPU usage is greater than 75.
+Expected output:
+{
+    "web02": 92,
+    "db01": 80,
+    "app01": 95
+}
+Hint:
+new_dict = {key: value for key, value in existing_dict.items() if condition}
+
+
+servers = {
+    "web01": 45,
+    "web02": 92,
+    "db01": 80,
+    "app01": 95,
+    "app02": 60
+}
+newservers={key: value for key,value in servers.items() if value>75}
+print(newservers)
+
+
+
+----------------------------------------------------------------------------------------------------------------
+Concept	Syntax
+List comprehension =	[x for x in items]
+List filtering	= [x for x in items if condition]
+List transformation	= [expression for x in items]
+Dictionary comprehension	= {k: v for k, v in items}
+Dictionary filtering	= {k: v for k, v in items if condition}
+Dictionary transformation	= {k: expression for k, v in items}
+
+
+
